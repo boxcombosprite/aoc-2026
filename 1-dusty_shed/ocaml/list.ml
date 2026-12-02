@@ -20,7 +20,7 @@ let f state x =
 let part_1 =
   sort Int.compare
   >> fold_left f []
-  >> sort (fun x y -> y.count - x.count)
+  >> sort (fun x y -> Int.compare y.count x.count)
   >> take 3
   >> map (fun x -> x.id)
   >> fold_left ( * ) 1
@@ -28,7 +28,7 @@ let part_1 =
 let part_2 =
   sort Int.compare
   >> fold_left f []
-  >> sort (fun x y -> x.count - y.count)
+  >> sort (fun x y -> Int.compare x.count y.count)
   >> take 3
   >> map (fun x -> x.id)
   >> fold_left ( * ) 1
