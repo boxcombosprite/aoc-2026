@@ -96,8 +96,29 @@ let part_1 input =
   |> possible_results 3
   |> (fun set -> IntSet.fold (+) set 0)
 
+let part_2 input =
+  let open List in
+  let instrs = input |> map decode in
+  let rec loop acc v =
+    let f acc i =
+      let open IntSet in
+      let result = exec v i in
+      if result > 9999 || result = v || mem result acc
+      then acc
+      else
+        acc
+        |> add result
+        |> (fun set -> loop set result)
+    in
+    instrs |> fold_left f acc
+  in
+  loop IntSet.empty 0
+  |> (fun set -> IntSet.fold (+) set 0)
+
 let () =
   let open List in 
   let instrs = read_input "input" in
 
-  Printf.printf "part 1: %i" @@ part_1 instrs
+  Printf.printf "part 1: %i\n" @@ part_1 instrs;
+  Printf.printf "part 2: %i\n" @@ part_2 instrs
+    
