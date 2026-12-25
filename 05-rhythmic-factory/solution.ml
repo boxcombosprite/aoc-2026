@@ -91,29 +91,27 @@ let possible_results c =
 
 let part_1 input =
   let open List in
-  input
-  |> map decode
-  |> possible_results 3
-  |> (fun set -> IntSet.fold (+) set 0)
+  let set =
+    input
+    |> map decode
+    |> possible_results 3
+  in
+  IntSet.fold (+) set 0
 
 let part_2 input =
   let open List in
   let instrs = input |> map decode in
   let rec loop acc v =
-    let f acc i =
-      let open IntSet in
-      let result = exec v i in
-      if result > 9999 || result = v || mem result acc
-      then acc
-      else
-        acc
-        |> add result
-        |> (fun set -> loop set result)
-    in
-    instrs |> fold_left f acc
+    instrs |> fold_left (f v) acc
+  and f v acc i =
+    let open IntSet in
+    let result = exec v i in
+    if result > 9999 || result = v || mem result acc
+    then acc
+    else
+      loop (acc |> add result) result
   in
-  loop IntSet.empty 0
-  |> (fun set -> IntSet.fold (+) set 0)
+  IntSet.fold (+) (loop IntSet.empty 0) 0
 
 let () =
   let open List in 
